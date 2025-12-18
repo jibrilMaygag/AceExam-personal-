@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamAce - Study Planner</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="material-icons-round">school</span>
+                <h1>ExamAce</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active"><span class="material-icons-round">dashboard</span>Dashboard</a>
+                <a href="#subjects"><span class="material-icons-round">library_books</span>Subjects</a>
+                <a href="#settings"><span class="material-icons-round">settings</span>Settings</a>
+            </div>
+            <div class="streak-container">
+                <span class="material-icons-round fire-icon">local_fire_department</span>
+                <div class="streak-info">
+                    <span id="streak-count">0</span>
+                    <span class="streak-label">Day Streak</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-text">
+                    <h2 id="greeting">Hello, Student!</h2>
+                    <p>You have <span id="days-left" class="highlight">15</span> days left until exams.</p>
+                </div>
+                <div class="date-display" id="current-date"></div>
+            </header>
+
+            <!-- Stats Overview -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-circle" data-percentage="0">
+                        <svg>
+                            <circle cx="36" cy="36" r="36"></circle>
+                            <circle cx="36" cy="36" r="36" id="overall-progress-circle"></circle>
+                        </svg>
+                        <div class="percentage">
+                            <span id="total-progress">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card highlight-card">
+                    <h3>Daily Goal</h3>
+                    <div class="daily-goal-content">
+                        <p class="goal-text">Complete <span id="daily-chapter-count">2</span> chapters today</p>
+                        <p class="sub-text">Recommended pace to finish on time</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Chapters Done</h3>
+                    <div class="number-stat">
+                        <span id="completed-chapters">0</span>
+                        <span class="total">/ 23</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subjects Grid -->
+            <section id="subjects" class="subjects-section">
+                <div class="section-header">
+                    <h2>Your Subjects</h2>
+                </div>
+                <div class="subjects-grid" id="subjects-container">
+                    <!-- Subject cards will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
